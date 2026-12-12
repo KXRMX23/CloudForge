@@ -12,3 +12,4 @@ resource "docker_container" "app" {
     external = var.container_port
   }
 }
+
