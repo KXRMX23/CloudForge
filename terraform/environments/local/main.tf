@@ -1,14 +1,7 @@
-resource "docker_image" "app" {
-  name         = var.container_image
-  keep_locally = true
-}
+module "compute" {
+  source = "../../modules/compute"
 
-resource "docker_container" "app" {
-  name  = var.container_name
-  image = docker_image.app.image_id
-
-  ports {
-    internal = 80
-    external = var.container_port
-  }
+  container_name  = var.container_name
+  container_image = var.container_image
+  container_port  = var.container_port
 }

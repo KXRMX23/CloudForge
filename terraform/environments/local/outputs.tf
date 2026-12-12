@@ -1,11 +1,11 @@
 output "container_name" {
   description = "Name of the CloudForge Docker container"
-  value       = docker_container.app.name
+  value       = module.compute.container_name
 }
 
-output "container_image" {
-  description = "Docker image used by the CloudForge container"
-  value       = docker_image.app.name
+output "container_id" {
+  description = "ID of the CloudForge Docker container"
+  value       = module.compute.container_id
 }
 
 output "application_port" {
