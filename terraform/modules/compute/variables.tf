@@ -12,3 +12,8 @@ variable "container_port" {
   description = "Host port mapped to the container"
   type        = number
 }
+
+variable "network_name" {
+  description = "Docker network for the application container"
+  type        = string
+}

@@ -11,5 +11,9 @@ resource "docker_container" "app" {
     internal = 80
     external = var.container_port
   }
+
+  networks_advanced {
+    name = var.network_name
+  }
 }
 

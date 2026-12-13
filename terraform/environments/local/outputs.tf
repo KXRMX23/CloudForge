@@ -12,3 +12,13 @@ output "application_port" {
   description = "Host port mapped to the application"
   value       = var.container_port
 }
+
+output "network_name" {
+  description = "Name of the CloudForge Docker network"
+  value       = module.networking.network_name
+}
+
+output "network_id" {
+  description = "ID of the CloudForge Docker network"
+  value       = module.networking.network_id
+}

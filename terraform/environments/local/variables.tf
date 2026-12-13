@@ -15,3 +15,9 @@ variable "container_port" {
   type        = number
   default     = 8080
 }
+
+variable "network_name" {
+  description = "Name of the CloudForge Docker network"
+  type        = string
+  default     = "cloudforge-network"
+}
