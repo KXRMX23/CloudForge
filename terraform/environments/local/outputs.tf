@@ -22,3 +22,23 @@ output "network_id" {
   description = "ID of the CloudForge Docker network"
   value       = module.networking.network_id
 }
+
+output "vpc_cidr" {
+  description = "CIDR range of the simulated VPC"
+  value       = module.networking.vpc_cidr
+}
+
+output "public_subnet_cidr" {
+  description = "CIDR range of the public subnet"
+  value       = module.networking.public_subnet_cidr
+}
+
+output "private_subnet_cidr" {
+  description = "CIDR range of the private subnet"
+  value       = module.networking.private_subnet_cidr
+}
+
+output "internet_gateway_enabled" {
+  description = "Internet access setting for the simulated public subnet"
+  value       = module.networking.internet_gateway_enabled
+}

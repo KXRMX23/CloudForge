@@ -12,3 +12,8 @@ module "networking" {
 
   network_name = var.network_name
 }
+
+module "security" {
+  source      = "../../modules/security"
+  environment = "local"
+}
