@@ -17,3 +17,8 @@ module "security" {
   source      = "../../modules/security"
   environment = "local"
 }
+
+module "storage" {
+  source      = "../../modules/storage"
+  volume_name = var.volume_name
+}

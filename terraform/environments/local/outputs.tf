@@ -42,3 +42,13 @@ output "internet_gateway_enabled" {
   description = "Internet access setting for the simulated public subnet"
   value       = module.networking.internet_gateway_enabled
 }
+
+output "volume_name" {
+  description = "Name of the CloudForge storage volume"
+  value       = module.storage.volume_name
+}
+
+output "volume_id" {
+  description = "ID of the CloudForge storage volume"
+  value       = module.storage.volume_id
+}
