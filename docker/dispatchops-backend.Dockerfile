@@ -1,0 +1,33 @@
+# Build stage
+FROM node:22-bookworm-slim AS builder
+
+WORKDIR /app
+
+COPY package*.json ./
+RUN npm ci
+
+COPY prisma.config.ts tsconfig.json ./
+COPY prisma ./prisma
+COPY src ./src
+
+# Generate Prisma client without connecting to a real database
+RUN DATABASE_URL="postgresql://build:build@localhost:5432/dispatchops" npx prisma generate
+
+# Compile TypeScript
+RUN npm run build
+
+# Production stage
+FROM node:22-bookworm-slim AS production
+
+WORKDIR /app
+
+ENV NODE_ENV=production
+
+COPY package*.json ./
+RUN npm ci --omit=dev --ignore-scripts
+
+COPY --from=builder /app/dist ./dist
+
+EXPOSE 5000
+
+CMD ["npm", "start"]
