@@ -5,6 +5,7 @@ module "compute" {
   container_image = var.container_image
   container_port  = var.container_port
   network_name    = module.networking.network_name
+  volume_name     = module.storage.volume_name
 }
 
 module "networking" {

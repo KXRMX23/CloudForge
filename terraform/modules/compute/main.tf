@@ -15,5 +15,13 @@ resource "docker_container" "app" {
   networks_advanced {
     name = var.network_name
   }
+
+  mounts {
+    target = "/app/data"
+    source = var.volume_name
+    type   = "volume"
+  }
 }
+
+
 
