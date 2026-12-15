@@ -1,0 +1,5 @@
+CloudForge - Local S3 Artifact Test
+Day: 9
+Service: Amazon S3 (LocalStack)
+Environment: Local
+Purpose: Validate artifact upload, retrieval and download.
