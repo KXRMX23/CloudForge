@@ -1,0 +1,51 @@
+name: CloudForge CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  terraform:
+    name: Terraform Validation
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+
+      - name: Terraform Format Check
+        run: terraform fmt -check -recursive terraform
+
+      - name: Initialize Docker Infrastructure
+        working-directory: terraform/environments/local
+        run: terraform init -backend=false
+
+      - name: Validate Docker Infrastructure
+        working-directory: terraform/environments/local
+        run: terraform validate
+
+      - name: Initialize LocalStack S3 Infrastructure
+        working-directory: terraform/environments/localstack-s3
+        run: terraform init -backend=false
+
+      - name: Validate LocalStack S3 Infrastructure
+        working-directory: terraform/environments/localstack-s3
+        run: terraform validate
+
+  docker:
+    name: Docker Compose Validation
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate Docker Compose
+        run: LOCALSTACK_AUTH_TOKEN=ci-placeholder docker compose config -q
