@@ -73,7 +73,22 @@ CloudForge is developed with a strict ₹0 spending target.
 
 Project Status
 
-Currently in development – Week 1: Infrastructure Foundation.
+Currently in development – Week 3: CI/CD & Monitoring (Day 15 completed).
+
+Day 15 – Logging, Alerts & Health Checks
+
+* Integrated Morgan HTTP request logging with the DispatchOps backend.
+* Added a Docker health check using the backend database health endpoint.
+* Verified backend and PostgreSQL container health.
+* Configured Prometheus to scrape backend application metrics.
+* Verified Prometheus and DispatchOps monitoring targets are UP.
+* Added Prometheus alert rules for backend availability, HTTP 5xx error rate, and P95 response latency.
+* Verified all three alert rules load successfully and remain inactive under normal conditions.
+* Configured Grafana dashboards for application monitoring and HTTP performance.
+* Verified the Docker Compose monitoring stack.
+
+Monitoring components: Morgan, prom-client, Prometheus, Grafana.
+
 
 Repository Structure
 
