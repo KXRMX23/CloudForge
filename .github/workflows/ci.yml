@@ -49,3 +49,6 @@ jobs:
 
       - name: Validate Docker Compose
         run: LOCALSTACK_AUTH_TOKEN=ci-placeholder docker compose config -q
+
+      - name: Build CloudForge Docker Image
+        run: docker build --tag cloudforge-web:${{ github.sha }} --file docker/Dockerfile docker
